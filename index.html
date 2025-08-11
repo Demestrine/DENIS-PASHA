@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Denis Pasha CPA</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .gradient-text {
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      background-image: linear-gradient(to right, #3b82f6, #1e40af);
+    }
+    .parallax {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    @media (max-width: 768px) {
+      .parallax {
+        background-attachment: scroll;
+      }
+    }
+    body {
+      font-family: 'Source Sans Pro', sans-serif;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 1s ease-in-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // Header Component
+    function Header({ darkMode, setDarkMode }) {
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const [scrolled, setScrolled] = useState(false);
+
+      useEffect(() => {
+        const handleScroll = () => {
+          setScrolled(window.scrollY > 10);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      const toggleMobileMenu = () => {
+        setMobileMenuOpen(!mobileMenuOpen);
+      };
+
+      return (
+        <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white/90 dark:bg-gray-900/90 shadow-md py-2' : 'bg-transparent py-4'}`}>
+          <div className="max-w-7xl mx-auto flex justify-between items-center px-4">
+            <a href="#" className="flex items-center space-x-2">
+              <div className="h-8 w-8 bg-blue-800 text-white flex items-center justify-center rounded-full font-bold">DP</div>
+              <span className="font-bold text-xl text-blue-800 dark:text-white">Denis Pasha <span className="text-blue-500">CPA</span></span>
+            </a>
+            
+            <nav className="hidden md:flex space-x-6 items-center">
+              <a href="#about" className="hover:text-blue-500 transition-colors duration-300 font-medium">About</a>
+              <a href="#services" className="hover:text-blue-500 transition-colors duration-300 font-medium">Services</a>
+              <a href="#testimonials" className="hover:text-blue-500 transition-colors duration-300 font-medium">Testimonials</a>
+              <a href="#contact" className="hover:text-blue-500 transition-colors duration-300 font-medium">Contact</a>
+              <a href="#book" className="bg-gradient-to-r from-blue-500 to-blue-800 text-white px-4 py-2 rounded-lg hover:from-blue-800 hover:to-blue-500 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                Book Consultation
+              </a>
+            </nav>
+            
+            <div className="flex items-center space-x-4">
+              <button onClick={() => setDarkMode(!darkMode)} className="text-blue-800 hover:text-blue-500 transition-colors duration-300 text-xl">
+                {darkMode ? '🌚' : '✨'}
+              </button>
+              <button onClick={toggleMobileMenu} className="md:hidden text-blue-800 text-2xl">
+                ☰
+              </button>
+            </div>
+          </div>
+          
+          {/* Mobile Menu */}
+          <div className={`md:hidden bg-white dark:bg-gray-900 border-t dark:border-gray-700 transition-all duration-300 ${mobileMenuOpen ? 'max-h-96 py-4' : 'max-h-0 overflow-hidden'}`}>
+            <nav className="flex flex-col space-y-4 px-4">
+              <a href="#about" className="hover:text-blue-500 transition-colors duration-300 py-2 border-b dark:border-gray-700" onClick={toggleMobileMenu}>About</a>
+              <a href="#services" className="hover:text-blue-500 transition-colors duration-300 py-2 border-b dark:border-gray-700" onClick={toggleMobileMenu}>Services</a>
+              <a href="#testimonials" className="hover:text-blue-500 transition-colors duration-300 py-2 border-b dark:border-gray-700" onClick={toggleMobileMenu}>Testimonials</a>
+              <a href="#contact" className="hover:text-blue-500 transition-colors duration-300 py-2 border-b dark:border-gray-700" onClick={toggleMobileMenu}>Contact</a>
+              <a href="#book" className="bg-gradient-to-r from-blue-500 to-blue-800 text-white px-4 py-3 rounded-lg hover:from-blue-800 hover:to-blue-500 transition-all duration-300 shadow-lg text-center mt-2" onClick={toggleMobileMenu}>
+                Book Consultation
+              </a>
+            </nav>
+          </div>
+        </header>
+      );
+    }
+
+    // Hero Component
+    function Hero() {
+      return (
+        <section className="relative h-screen flex items-center justify-center bg-cover bg-center text-white parallax" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')" }}>
+          <div className="absolute inset-0 bg-black/60"></div>
+          <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-t from-gray-900 to-transparent"></div>
+
+          <div className="relative text-center max-w-4xl px-4 animate-fade-in">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+              Redefining Financial <span className="gradient-text">Clarity</span><br className="hidden md:block" /> with Experience You Can Trust
+            </h1>
+            <h2 className="text-xl md:text-2xl font-medium mb-8 text-gray-200">Meet Denis Pasha - Your Dedicated Accounting Consultant</h2>
+            <p className="mb-8 text-lg leading-relaxed max-w-3xl mx-auto text-gray-200">
+              With over 11 years of hands-on experience, Denis Pasha brings precision, integrity, and insight to every financial consultation.
+            </p>
+            
+            <div className="flex justify-center flex-wrap gap-6 text-sm font-semibold mb-8">
+              <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
+                <i className="fas fa-check text-blue-500"></i> Personalized consultations
+              </div>
+              <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
+                <i className="fas fa-check text-blue-500"></i> Flexible scheduling
+              </div>
+              <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
+                <i className="fas fa-check text-blue-500"></i> Real-world financial advice
+              </div>
+            </div>
+            
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-8">
+              <a href="#book" className="bg-gradient-to-r from-blue-500 to-blue-800 text-white px-8 py-4 rounded-lg font-semibold hover:from-blue-800 hover:to-blue-500 transition-all duration-300 shadow-xl transform hover:scale-105 flex items-center gap-2">
+                <i className="fas fa-calendar-check"></i> Book Your Consultation
+              </a>
+              <a href="#services" className="bg-white/10 text-white px-8 py-4 rounded-lg font-semibold border-2 border-white/30 hover:bg-blue-800/80 hover:border-blue-800 transition-all duration-300 shadow-xl transform hover:scale-105 flex items-center gap-2 backdrop-blur-sm">
+                <i className="fas fa-info-circle"></i> Learn About Services
+              </a>
+            </div>
+            <p className="text-sm italic text-gray-300">Take the first step toward financial confidence</p>
+          </div>
+        </section>
+      );
+    }
+
+    // About Component
+    function About() {
+      return (
+        <section id="about" className="py-20 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-800 dark:to-gray-900">
+          <div className="max-w-6xl mx-auto px-4">
+            <div className="text-center mb-16">
+              <span className="text-blue-500 font-semibold">ABOUT ME</span>
+              <h2 className="text-4xl font-bold mb-6 text-blue-800 dark:text-white">Meet Denis Pasha</h2>
+              <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                Your dedicated CPA with 11+ years of experience in accounting, taxation, and financial consulting.
+              </p>
+            </div>
+            
+            <div className="flex flex-col lg:flex-row gap-12 items-center">
+              <div className="lg:w-1/2">
+                <div className="bg-white dark:bg-gray-700 p-8 rounded-2xl shadow-xl relative overflow-hidden">
+                  <div className="absolute -top-10 -right-10 w-32 h-32 bg-blue-500/10 rounded-full"></div>
+                  <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-amber-500/10 rounded-full"></div>
+                  <div className="relative z-10">
+                    <div className="w-24 h-24 bg-blue-800 rounded-full flex items-center justify-center text-white text-2xl font-semibold mx-auto mb-8">DP</div>
+                    <h3 className="text-2xl font-semibold mb-4 text-center">Denis Pasha, CPA</h3>
+                    <p className="text-gray-600 dark:text-gray-300 text-lg mb-8 leading-relaxed text-center">
+                      "I believe in making complex financial matters simple and accessible. My goal is to provide clear, actionable advice that empowers my clients to make confident financial decisions."
+                    </p>
+                    
+                    <div className="grid md:grid-cols-3 gap-6 text-center">
+                      <div className="bg-gray-50 dark:bg-gray-600 p-4 rounded-lg">
+                        <div className="text-3xl font-bold text-blue-500 mb-2">11+</div>
+                        <p className="text-gray-600 dark:text-gray-300">Years Experience</p>
+                      </div>
+                      <div className="bg-gray-50 dark:bg-gray-600 p-4 rounded-lg">
+                        <div className="text-3xl font-bold text-blue-500 mb-2">500+</div>
+                        <p className="text-gray-600 dark:text-gray-300">Clients Served</p>
+                      </div>
+                      <div className="bg-gray-50 dark:bg-gray-600 p-4 rounded-lg">
+                        <div className="text-3xl font-bold text-blue-500 mb-2">100%</div>
+                        <p className="text-gray-600 dark:text-gray-300">Dedicated Service</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="lg:w-1/2">
+                <h3 className="text-2xl font-semibold mb-6">My Professional Journey</h3>
+                <div className="space-y-8">
+                  <div className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <div className="w-12 h-12 bg-blue-800 text-white rounded-full flex items-center justify-center flex-shrink-0">
+                        <i className="fas fa-graduation-cap"></i>
+                      </div>
+                      <div className="w-0.5 h-full bg-gray-300 dark:bg-gray-600 mt-2"></div>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-lg">CPA-K Certification</h4>
+                      <p className="text-gray-600 dark:text-gray-400">KASNEB</p>
+                      <p className="text-gray-600 dark:text-gray-300 mt-2">
+                        Passed all CPA-K exams in financial reporting, auditing, taxation, and management accounting
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <div className="w-12 h-12 bg-blue-800 text-white rounded-full flex items-center justify-center flex-shrink-0">
+                        <i className="fas fa-id-badge"></i>
+                      </div>
+                      <div className="w-0.5 h-full bg-gray-300 dark:bg-gray-600 mt-2"></div>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-lg">ICPAK Licensed Member</h4>
+                      <p className="text-gray-600 dark:text-gray-400">2012-Present</p>
+                      <p className="text-gray-600 dark:text-gray-300 mt-2">
+                        Fully registered with the Institute of Certified Public Accountants of Kenya
+                      </p>
+                    </div>
+                  </div>
+          
+                  <div className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <div className="w-12 h-12 bg-blue-800 text-white rounded-full flex items-center justify-center flex-shrink-0">
+                        <i className="fas fa-university"></i>
+                      </div>
+                      <div className="w-0.5 h-full bg-gray-300 dark:bg-gray-600 mt-2"></div>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-lg">B.Com Accounting</h4>
+                      <p className="text-gray-600 dark:text-gray-400">University of Nairobi</p>
+                      <p className="text-gray-600 dark:text-gray-300 mt-2">
+                        Strong foundation in financial accounting, tax law, and business management
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <div className="w-12 h-12 bg-blue-800 text-white rounded-full flex items-center justify-center flex-shrink-0">
+                        <i className="fas fa-user-graduate"></i>
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-lg">MSc Finance</h4>
+                      <p className="text-gray-600 dark:text-gray-400">USIU-Africa</p>
+                      <p className="text-gray-600 dark:text-gray-300 mt-2">
+                        Advanced training in corporate reporting and financial strategy
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // ServiceCard Component
+    function ServiceCard({ service }) {
+      return (
+        <div className={`group bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 border-l-4 ${service.borderColor} hover:border-blue-500 transform hover:-translate-y-2`}>
+          <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-800 text-white rounded-xl flex items-center justify-center mb-4 shadow-lg group-hover:rotate-12 transition-transform duration-300">
+            <i className={`fas ${service.icon} text-xl`}></i>
+          </div>
+          <h3 className="text-xl font-semibold mb-3">{service.title}</h3>
+          <p className="text-gray-600 dark:text-gray-300 mb-4">
+            {service.description}
+          </p>
+          <ul className="text-sm text-gray-500 dark:text-gray-400 space-y-2">
+            {service.items.map((item, i) => (
+              <li key={i} className="flex items-center gap-2">
+                <i className="fas fa-check text-blue-500"></i> {item}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6">
+            <a href="#book" className="text-blue-500 font-medium hover:text-blue-800 transition-colors duration-300 inline-flex items-center">
+              Get Started <i className="fas fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      );
+    }
+
+    // Services Component
+    function Services() {
+      const services = [
+        {
+          title: "Accounting & Bookkeeping",
+          icon: "fa-calculator",
+          description: "Comprehensive accounting services to keep your finances organized and compliant.",
+          items: [
+            "Monthly Financial Statements",
+            "Accounts Payable/Receivable",
+            "Bank Reconciliation",
+            "General Ledger Maintenance"
+          ],
+          borderColor: "border-blue-800"
+        },
+        {
+          title: "Tax Preparation & Planning",
+          icon: "fa-file-invoice-dollar",
+          description: "Strategic tax planning and preparation services to minimize your tax burden.",
+          items: [
+            "Individual Tax Returns",
+            "Business Tax Filing",
+            "Tax Planning Strategies",
+            "IRS Audit Support"
+          ],
+          borderColor: "border-amber-500"
+        },
+        {
+          title: "Financial Strategy",
+          icon: "fa-chart-line",
+          description: "Develop comprehensive financial strategies that align with your business goals.",
+          items: [
+            "Business Planning",
+            "Cash Flow Analysis",
+            "Investment Advisory",
+            "Growth Strategy Development"
+          ],
+          borderColor: "border-blue-500"
+        },
+        {
+          title: "Small Business Support",
+          icon: "fa-store",
+          description: "Specialized services designed for small businesses and freelancers.",
+          items: [
+            "QuickBooks Setup & Training",
+            "Payroll Management",
+            "Business Structure Advice",
+            "Financial Controls"
+          ],
+          borderColor: "border-purple-500"
+        },
+        {
+          title: "Compliance & Auditing",
+          icon: "fa-shield-alt",
+          description: "Ensure your business meets all regulatory requirements.",
+          items: [
+            "Regulatory Compliance",
+            "Internal Audits",
+            "Financial Reviews",
+            "Risk Assessment"
+          ],
+          borderColor: "border-red-500"
+        },
+        {
+          title: "Financial Education",
+          icon: "fa-graduation-cap",
+          description: "Empower yourself with financial knowledge through personalized training.",
+          items: [
+            "Financial Literacy Training",
+            "Software Training",
+            "Best Practices Guidance",
+            "Ongoing Consultation"
+          ],
+          borderColor: "border-indigo-500"
+        }
+      ];
+
+      return (
+        <section id="services" className="py-20 bg-gradient-to-r from-white via-blue-50 to-white dark:bg-gradient-to-r dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="text-center mb-16">
+              <span className="text-blue-500 font-semibold">WHAT I OFFER</span>
+              <h2 className="text-4xl font-bold mb-4">Professional Services</h2>
+              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Comprehensive accounting and financial services tailored to your unique needs
+              </p>
+            </div>
+            
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {services.map((service, index) => (
+                <ServiceCard key={index} service={service} />
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // Testimonials Component
+    function Testimonials() {
+      const testimonials = [
+        {
+          name: "Sarah Johnson",
+          role: "Small Business Owner",
+          quote: "Denis transformed my business finances. His tax planning strategies saved me thousands and his bookkeeping services made my life so much easier. Highly recommended!",
+          stars: 5
+        },
+        {
+          name: "Michael Chen",
+          role: "Tech Startup CEO",
+          quote: "As a startup founder, I needed financial guidance I could trust. Denis provided clear, actionable advice that helped us scale responsibly. His expertise is invaluable.",
+          stars: 5
+        },
+        {
+          name: "Emily Rodriguez",
+          role: "Freelance Designer",
+          quote: "I was overwhelmed with taxes as a freelancer until I found Denis. He simplified everything and even taught me how to manage my finances better. Worth every penny!",
+          stars: 4.5
+        }
+      ];
+
+      return (
+        <section id="testimonials" className="py-20 bg-gray-50 dark:bg-gray-800">
+          <div className="max-w-6xl mx-auto px-4">
+            <div className="text-center mb-16">
+              <span className="text-blue-500 font-semibold">CLIENT TESTIMONIALS</span>
+              <h2 className="text-4xl font-bold mb-4">What My Clients Say</h2>
+              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Hear from businesses and individuals who have benefited from my services
+              </p>
+            </div>
+            
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {testimonials.map((testimonial, index) => (
+                <div key={index} className="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg">
+                  <div className="flex items-center mb-4">
+                    <div className="w-12 h-12 bg-blue-800/10 text-blue-800 rounded-full flex items-center justify-center mr-4">
+                      <i className="fas fa-user text-xl"></i>
+                    </div>
+                    <div>
+                      <h4 className="font-bold">{testimonial.name}</h4>
+                      <p className="text-gray-500 dark:text-gray-400 text-sm">{testimonial.role}</p>
+                    </div>
+                  </div>
+                  <div className="text-gray-600 dark:text-gray-300 mb-4">
+                    <div className="flex mb-2 text-yellow-400">
+                      {[...Array(5)].map((_, i) => (
+                        <i 
+                          key={i} 
+                          className={`fas ${i < Math.floor(testimonial.stars) ? 'fa-star' : (i < testimonial.stars ? 'fa-star-half-alt' : 'far fa-star')}`}
+                        ></i>
+                      ))}
+                    </div>
+                    <p>"{testimonial.quote}"</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // Contact Component
+    function Contact() {
+      const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        phone: '',
+        service: 'Tax Preparation',
+        message: ''
+      });
+      const [formSuccess, setFormSuccess] = useState(false);
+
+      const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({
+          ...prev,
+          [name]: value
+        }));
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        console.log('Form submitted:', formData);
+        setFormSuccess(true);
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          service: 'Tax Preparation',
+          message: ''
+        });
+        setTimeout(() => setFormSuccess(false), 5000);
+      };
+
+      return (
+        <section id="contact" className="py-20 bg-gradient-to-br from-blue-50 via-indigo-50 to-blue-100 dark:from-gray-800 dark:via-gray-900 dark:to-gray-800">
+          <div className="max-w-6xl mx-auto px-4">
+            <div className="text-center mb-16">
+              <span className="text-blue-500 font-semibold">GET IN TOUCH</span>
+              <h2 className="text-4xl font-bold mb-4">Contact Me</h2>
+              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Ready to take control of your finances? Contact Denis today for a consultation.
+              </p>
+            </div>
+            
+            <div className="grid md:grid-cols-2 gap-12">
+              <div>
+                <h3 className="text-2xl font-semibold mb-6">Contact Information</h3>
+                <div className="space-y-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-blue-500 text-white rounded-lg flex items-center justify-center flex-shrink-0">
+                      <i className="fas fa-envelope text-xl"></i>
+                    </div>
+                    <div>
+                      <p className="font-medium">Email</p>
+                      <p className="text-gray-600 dark:text-gray-300">denis@denispashacpa.com</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-blue-500 text-white rounded-lg flex items-center justify-center flex-shrink-0">
+                      <i className="fas fa-phone-alt text-xl"></i>
+                    </div>
+                    <div>
+                      <p className="font-medium">Phone</p>
+                      <p className="text-gray-600 dark:text-gray-300">(555) 123-4567</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-blue-500 text-white rounded-lg flex items-center justify-center flex-shrink-0">
+                      <i className="fas fa-map-marker-alt text-xl"></i>
+                    </div>
+                    <div>
+                      <p className="font-medium">Office</p>
+                      <p className="text-gray-600 dark:text-gray-300">123 Business Ave, Suite 100<br />Your City, ST 12345</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-blue-500 text-white rounded-lg flex items-center justify-center flex-shrink-0">
+                      <i className="fas fa-clock text-xl"></i>
+                    </div>
+                    <div>
+                      <p className="font-medium">Office Hours</p>
+                      <p className="text-gray-600 dark:text-gray-300">
+                        Mon-Fri: 9:00 AM - 6:00 PM<br />
+                        Sat: 10:00 AM - 2:00 PM<br />
+                        Sun: By appointment only
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="mt-10">
+                  <h4 className="text-lg font-semibold mb-4">Follow Me</h4>
+                  <div className="flex space-x-4">
+                    <a href="#" className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-blue-500 hover:text-white transition-colors duration-300">
+                      <i className="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-blue-500 hover:text-white transition-colors duration-300">
+                      <i className="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" className="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-blue-500 hover:text-white transition-colors duration-300">
+                      <i className="fab fa-facebook-f"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-white dark:bg-gray-700 p-8 rounded-xl shadow-lg">
+                <h3 className="text-2xl font-semibold mb-6">Send a Message</h3>
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Name</label>
+                    <input 
+                      type="text" 
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required 
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-800 transition-all duration-300"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Email</label>
+                    <input 
+                      type="email" 
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required 
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-800 transition-all duration-300"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Phone</label>
+                    <input 
+                      type="tel" 
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-800 transition-all duration-300"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Service Needed</label>
+                    <select 
+                      name="service"
+                      value={formData.service}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-800 transition-all duration-300"
+                    >
+                      <option>Tax Preparation</option>
+                      <option>Bookkeeping</option>
+                      <option>Business Consulting</option>
+                      <option>General Consultation</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Message</label>
+                    <textarea 
+                      rows="4" 
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      required 
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-800 transition-all duration-300"
+                    ></textarea>
+                  </div>
+                  <button type="submit" className="w-full bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-300 flex items-center justify-center gap-2">
+                    <i className="fas fa-paper-plane"></i> Send Message
+                  </button>
+                </form>
+                {formSuccess && (
+                  <div className="mt-4 p-4 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-lg">
+                    Thank you for your message! I'll get back to you soon.
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // Book Component
+    function Book() {
+      const [formData, setFormData] = useState({
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        consultationType: 'In-Person Meeting',
+        date: '',
+        needs: ''
+      });
+      const [bookingSuccess, setBookingSuccess] = useState(false);
+
+      const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({
+          ...prev,
+          [name]: value
+        }));
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        console.log('Booking submitted:', formData);
+        setBookingSuccess(true);
+        setFormData({
+          firstName: '',
+          lastName: '',
+          email: '',
+          phone: '',
+          consultationType: 'In-Person Meeting',
+          date: '',
+          needs: ''
+        });
+        setTimeout(() => setBookingSuccess(false), 5000);
+      };
+
+      return (
+        <section id="book" className="py-20 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-600 text-white">
+          <div className="max-w-4xl mx-auto px-4 text-center">
+            <h2 className="text-3xl font-bold mb-4">Ready to Get Started?</h2>
+            <p className="text-lg mb-8 opacity-90">
+              Schedule your consultation today and take the first step toward financial clarity and success.
+            </p>
+            
+            <div className="bg-white text-gray-900 p-8 rounded-lg shadow-xl max-w-2xl mx-auto">
+              <h3 className="text-2xl font-semibold mb-6 text-blue-800">Book Your Consultation</h3>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-2 text-left">First Name</label>
+                    <input 
+                      type="text" 
+                      name="firstName"
+                      value={formData.firstName}
+                      onChange={handleChange}
+                      required 
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2 text-left">Last Name</label>
+                    <input 
+                      type="text" 
+                      name="lastName"
+                      value={formData.lastName}
+                      onChange={handleChange}
+                      required 
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2 text-left">Email</label>
+                  <input 
+                    type="email" 
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required 
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2 text-left">Phone</label>
+                  <input 
+                    type="tel" 
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    required 
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2 text-left">Preferred Consultation Type</label>
+                  <select 
+                    name="consultationType"
+                    value={formData.consultationType}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                  >
+                    <option>In-Person Meeting</option>
+                    <option>Video Call</option>
+                    <option>Phone Call</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2 text-left">Preferred Date</label>
+                  <input 
+                    type="date" 
+                    name="date"
+                    value={formData.date}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2 text-left">Brief Description of Your Needs</label>
+                  <textarea 
+                    rows="3" 
+                    name="needs"
+                    value={formData.needs}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300" 
+                    placeholder="Tell us about your accounting or tax needs..."
+                  ></textarea>
+                </div>
+                <button type="submit" className="w-full bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-300 flex items-center justify-center gap-2">
+                  <i className="fas fa-calendar-check"></i> Schedule Consultation
+                </button>
+              </form>
+              {bookingSuccess && (
+                <div className="mt-4 p-4 bg-green-100 text-green-800 rounded-lg">
+                  Your consultation request has been submitted! You'll receive a confirmation shortly.
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // FAQ Component
+    function FAQ() {
+      const faqs = [
+        {
+          question: "What types of clients do you work with?",
+          answer: "I work with a diverse range of clients including small business owners, freelancers, independent contractors, startups, and individuals with complex tax situations. My services are tailored to meet the needs of clients at various financial stages."
+        },
+        {
+          question: "How are your fees structured?",
+          answer: "My fees vary depending on the complexity of your needs. I offer both hourly rates and fixed-fee packages for specific services. During our initial consultation, I'll assess your needs and provide transparent pricing with no hidden fees."
+        },
+        {
+          question: "What accounting software do you recommend?",
+          answer: "For most small businesses, I recommend QuickBooks Online as it offers excellent features at a reasonable price. However, the best solution depends on your specific business needs, size, and industry. I can help you select and set up the perfect accounting system."
+        },
+        {
+          question: "How often should I meet with my accountant?",
+          answer: "For most small businesses, I recommend quarterly meetings to review financials, discuss tax planning, and address any concerns. However, businesses with more complex finances may benefit from monthly meetings. I'm also available for ad-hoc consultations as needed."
+        }
+      ];
+
+      const [activeIndex, setActiveIndex] = useState(null);
+
+      const toggleFAQ = (index) => {
+        setActiveIndex(activeIndex === index ? null : index);
+      };
+
+      return (
+        <section className="py-20 bg-gray-50 dark:bg-gray-800">
+          <div className="max-w-4xl mx-auto px-4">
+            <div className="text-center mb-16">
+              <span className="text-blue-500 font-semibold">FAQS</span>
+              <h2 className="text-4xl font-bold mb-4">Frequently Asked Questions</h2>
+              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Common questions about my accounting services
+              </p>
+            </div>
+            
+            <div className="space-y-4">
+              {faqs.map((faq, index) => (
+                <div key={index} className="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-md">
+                  <button 
+                    onClick={() => toggleFAQ(index)} 
+                    className="flex justify-between items-center w-full text-left"
+                  >
+                    <h3 className="font-semibold text-lg">{faq.question}</h3>
+                    <i className={`fas fa-chevron-down text-blue-500 transition-transform duration-300 ${activeIndex === index ? 'transform rotate-180' : ''}`}></i>
+                  </button>
+                  <div className={`${activeIndex === index ? 'block' : 'hidden'} mt-4 text-gray-600 dark:text-gray-300`}>
+                    <p>{faq.answer}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // Footer Component
+    function Footer() {
+      return (
+        <footer className="bg-gradient-to-r from-blue-900 via-gray-900 to-blue-900 text-white py-12">
+          <div className="max-w-6xl mx-auto px-4">
+            <div className="grid md:grid-cols-4 gap-8">
+              <div>
+                <div className="flex items-center space-x-2 mb-4">
+                  <div className="h-8 w-8 bg-blue-500 text-white flex items-center justify-center rounded-full font-bold">DP</div>
+                  <span className="font-bold text-xl">Denis Pasha <span className="text-blue-500">CPA</span></span>
+                </div>
+                <p className="text-gray-300 mb-4">
+                  Professional accounting and financial consulting services with over 11 years of experience.
+                </p>
+                <div className="flex space-x-4">
+                  <a href="#" className="text-gray-300 hover:text-blue-500 transition-colors duration-300"><i className="fab fa-linkedin-in"></i></a>
+                  <a href="#" className="text-gray-300 hover:text-blue-500 transition-colors duration-300"><i className="fab fa-twitter"></i></a>
+                  <a href="#" className="text-gray-300 hover:text-blue-500 transition-colors duration-300"><i className="fab fa-facebook-f"></i></a>
+                </div>
+              </div>
+              
+              <div>
+                <h4 className="font-semibold mb-4">Services</h4>
+                <ul className="space-y-2 text-gray-300">
+                  <li><a href="#services" className="hover:text-blue-500 transition-colors duration-300">Tax Preparation</a></li>
+                  <li><a href="#services" className="hover:text-blue-500 transition-colors duration-300">Bookkeeping</a></li>
+                  <li><a href="#services" className="hover:text-blue-500 transition-colors duration-300">Business Consulting</a></li>
+                  <li><a href="#services" className="hover:text-blue-500 transition-colors duration-300">Financial Planning</a></li>
+                </ul>
+              </div>
+              
+              <div>
+                <h4 className="font-semibold mb-4">Quick Links</h4>
+                <ul className="space-y-2 text-gray-300">
+                  <li><a href="#about" className="hover:text-blue-500 transition-colors duration-300">About</a></li>
+                  <li><a href="#services" className="hover:text-blue-500 transition-colors duration-300">Services</a></li>
+                  <li><a href="#testimonials" className="hover:text-blue-500 transition-colors duration-300">Testimonials</a></li>
+                  <li><a href="#contact" className="hover:text-blue-500 transition-colors duration-300">Contact</a></li>
+                </ul>
+              </div>
+              
+              <div>
+                <h4 className="font-semibold mb-4">Contact</h4>
+                <div className="space-y-2 text-gray-300">
+                  <p className="flex items-center gap-2"><i className="fas fa-envelope text-blue-500"></i> denis@denispashacpa.com</p>
+                  <p className="flex items-center gap-2"><i className="fas fa-phone-alt text-blue-500"></i> (555) 123-4567</p>
+                  <p className="flex items-center gap-2"><i className="fas fa-map-marker-alt text-blue-500"></i> 123 Business Ave, Suite 100<br /><span className="ml-6">Your City, ST 12345</span></p>
+                </div>
+              </div>
+            </div>
+            
+            <div className="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+              <p>&copy; 2024 Denis Pasha CPA. All rights reserved.</p>
+              <div className="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" className="text-gray-300 hover:text-blue-500 transition-colors duration-300 text-sm">Privacy Policy</a>
+                <a href="#" className="text-gray-300 hover:text-blue-500 transition-colors duration-300 text-sm">Terms of Service</a>
+              </div>
+            </div>
+          </div>
+        </footer>
+      );
+    }
+
+    // BackToTop Component
+    function BackToTop() {
+      const [visible, setVisible] = useState(false);
+
+      useEffect(() => {
+        const toggleVisibility = () => {
+          if (window.pageYOffset > 300) {
+            setVisible(true);
+          } else {
+            setVisible(false);
+          }
+        };
+
+        window.addEventListener('scroll', toggleVisibility);
+        return () => window.removeEventListener('scroll', toggleVisibility);
+      }, []);
+
+      const scrollToTop = () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      };
+
+      return (
+        <button 
+          onClick={scrollToTop}
+          className={`fixed bottom-8 right-8 w-12 h-12 bg-blue-500 text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 ${visible ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
+        >
+          <i className="fas fa-arrow-up"></i>
+        </button>
+      );
+    }
+
+    // Main App Component
+    function App() {
+      const [darkMode, setDarkMode] = useState(() => {
+        return localStorage.getItem('darkMode') === 'true';
+      });
+
+      useEffect(() => {
+        if (darkMode) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+        localStorage.setItem('darkMode', darkMode);
+      }, [darkMode]);
+
+      return (
+        <div className="min-h-screen bg-white text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300">
+          <Header darkMode={darkMode} setDarkMode={setDarkMode} />
+          <Hero />
+          <About />
+          <Services />
+          <Testimonials />
+          <Contact />
+          <Book />
+          <FAQ />
+          <Footer />
+          <BackToTop />
+        </div>
+      );
+    }
+
+    // Render the app
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
